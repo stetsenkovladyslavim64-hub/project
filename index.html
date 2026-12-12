@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#2d2266">
+  <title>Pony Gacha — Starlight Dream (Fallenstar)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="m-0 min-h-screen overflow-x-hidden font-sans text-white select-none bg-[#292061] bg-cover bg-center bg-fixed" style="background-image: linear-gradient(180deg, rgba(40, 30, 92, 0.28), rgba(34, 24, 82, 0.45)), url('./bg-canterlot.jpg'), radial-gradient(ellipse at 80% 25%, #8a73d8 0%, transparent 45%), linear-gradient(135deg, #271f5c, #4b388c 55%, #7f64bd);">
+  <div aria-hidden="true" class="fixed inset-0 pointer-events-none z-0 opacity-40 bg-[radial-gradient(#ffffff_1.2px,transparent_1.2px)] [background-size:48px_48px]"></div>
+
+  <div class="relative z-10 max-w-[1440px] min-h-screen mx-auto px-4 sm:px-7 py-3.5 sm:py-5 flex flex-col justify-between gap-4">
+    <!-- Верхня панель -->
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3 no-underline text-white group" aria-label="Pony Gacha home">
+        <span class="w-11 h-11 rounded-full border-2 border-white/85 bg-[#4f428c]/70 backdrop-blur-md grid place-items-center shadow-[0_0_20px_rgba(235,215,255,0.85)] transition group-hover:scale-105">
+          <svg class="w-6 h-6 text-white drop-shadow-[0_0_6px_#fff]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 1l2.2 7.3L21.5 6l-5.2 5.5L23 14l-7.5 1.2L18 22l-6-4.8L6 22l2.5-6.8L1 14l6.7-2.5L2.5 6l7.3 2.3z"/>
+          </svg>
+        </span>
+        <span class="font-serif italic font-semibold text-[26px] sm:text-[33px] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(95,62,175,0.95)]">
+          Pony Gacha
+        </span>
+        <span class="text-[#f7d8ff] text-lg sm:text-xl drop-shadow-[0_0_8px_#fff]">✦ ✧</span>
+      </a>
+
+      <div class="flex items-center gap-2.5 sm:gap-3 ml-auto">
+        <div class="h-10 flex items-center gap-2.5 pl-3 pr-1.5 rounded-full bg-[#2b2259]/75 backdrop-blur-md border border-white/45 shadow-[0_4px_14px_rgba(20,14,56,0.3)]">
+          <svg class="w-5 h-5 text-[#9fd3ff] drop-shadow-[0_0_6px_rgba(160,210,255,0.8)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L4 9l8 13 8-13-8-7zm0 3.1L16.8 9 12 18.2 7.2 9 12 5.1z"/>
+          </svg>
+          <b id="crystalCount" class="text-sm sm:text-[15px] font-bold tracking-wide min-w-[24px] text-center">1280</b>
+          <button id="addCrystals" title="Add 160 crystals" aria-label="Add crystals" class="w-7 h-7 rounded-full bg-[#6d5cae]/85 hover:bg-[#8472c7] border border-white/60 text-white font-bold text-base leading-none grid place-items-center cursor-pointer transition active:scale-95">+</button>
+        </div>
+
+        <div class="h-10 flex items-center gap-2.5 pl-3 pr-1.5 rounded-full bg-[#2b2259]/75 backdrop-blur-md border border-white/45 shadow-[0_4px_14px_rgba(20,14,56,0.3)]">
+          <svg class="w-4 h-4 text-[#8c7ae6] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L4 9l8 13 8-13-8-7z"/>
+          </svg>
+          <b id="warpCount" class="text-sm sm:text-[15px] font-bold tracking-wide min-w-[20px] text-center">45</b>
+          <span class="text-[11px] font-semibold">Larps</span>
+          <button id="addWarps" title="Add 10 larps" aria-label="Add 10 larps" class="h-7 px-2 rounded-full bg-[#6d5cae]/85 hover:bg-[#8472c7] border border-white/60 text-white font-bold text-[11px] leading-none grid place-items-center cursor-pointer transition active:scale-95">+10</button>
+          <button id="exchangeWarps" title="Exchange 160 crystals for 1 larp" aria-label="Exchange 160 crystals for 1 larp" class="h-7 px-2 rounded-full bg-[#6d5cae]/85 hover:bg-[#8472c7] border border-white/60 text-white font-bold text-sm leading-none grid place-items-center cursor-pointer transition active:scale-95">⇄</button>
+        </div>
+
+        <button id="helpButton" aria-label="Help" class="w-9 h-9 rounded-full bg-[#2b2259]/75 hover:bg-[#493b8a] backdrop-blur-md border border-white/55 text-white font-bold text-base grid place-items-center cursor-pointer shadow-md transition">?</button>
+        <button id="settingsButton" aria-label="Settings" class="w-9 h-9 rounded-full bg-[#2b2259]/60 hover:bg-[#493b8a] backdrop-blur-md border border-white/40 text-white/95 text-xl leading-none grid place-items-center cursor-pointer shadow-md transition">×</button>
+      </div>
+    </header>
+
+    <!-- Основна робоча область -->
+    <div class="grid grid-cols-1 md:grid-cols-[118px_minmax(0,1fr)] gap-4 items-start my-auto">
+      <aside class="flex md:flex-col items-center gap-3 md:pt-4">
+        <button class="w-full md:w-[110px] h-[64px] md:h-[94px] px-3 py-2 rounded-[22px] border-2 border-[#fff2c2] bg-[linear-gradient(155deg,rgba(162,135,238,0.88),rgba(98,74,176,0.92))] backdrop-blur-md shadow-[0_0_24px_rgba(235,205,255,0.8),inset_0_0_14px_rgba(255,255,255,0.45)] flex md:flex-col items-center justify-center gap-2 md:gap-1.5 text-white cursor-pointer transition hover:brightness-105">
+          <span class="w-8 h-8 rounded-full bg-white/20 border border-white/60 grid place-items-center shadow-[0_0_10px_rgba(255,255,255,0.7)]">
+            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1l2.2 7.3L21.5 6l-5.2 5.5L23 14l-7.5 1.2L18 22l-6-4.8L6 22l2.5-6.8L1 14l6.7-2.5L2.5 6l7.3 2.3z"/>
+            </svg>
+          </span>
+          <span class="text-[11px] font-bold leading-tight text-center drop-shadow-[0_1px_4px_rgba(40,20,80,0.8)]">
+            Character<br class="hidden md:inline"> Event Larp
+          </span>
+        </button>
+      </aside>
+
+      <main class="min-w-0">
+        <section id="characterBanner" class="relative isolate min-h-[450px] sm:min-h-[490px] lg:min-h-[520px] rounded-[28px] border-[2.5px] border-[#f4dc9e] overflow-hidden shadow-[0_16px_42px_rgba(22,14,62,0.52),0_0_0_1px_rgba(255,248,220,0.55)] bg-[radial-gradient(circle_at_66%_45%,#fff3d1_0%,#d4bdf5_36%,#8c72cc_100%)]">
+          <!-- Великий банер Fallenstar -->
+          <img src="./banner-fallenstar.jpg" alt="Fallenstar celestial alicorn banner illustration" class="absolute inset-0 w-full h-full object-cover object-[62%_center] z-0">
+
+          <div aria-hidden="true" class="absolute inset-0 z-[1] pointer-events-none bg-[linear-gradient(90deg,rgba(235,222,255,0.86)_0%,rgba(235,222,255,0.55)_32%,rgba(235,222,255,0.08)_56%,transparent_75%)] max-sm:bg-[linear-gradient(180deg,rgba(235,222,255,0.88)_0%,rgba(235,222,255,0.58)_48%,rgba(45,30,92,0.35)_100%)]"></div>
+          <div aria-hidden="true" class="absolute inset-[7px] rounded-[21px] border border-[#fff2c9]/80 pointer-events-none z-[4]"></div>
+          <span aria-hidden="true" class="absolute top-3 left-3 text-[#f7df9e] text-xs z-[5] pointer-events-none drop-shadow">✦</span>
+          <span aria-hidden="true" class="absolute top-3 right-3 text-[#f7df9e] text-xs z-[5] pointer-events-none drop-shadow">✦</span>
+          <span aria-hidden="true" class="absolute bottom-3 left-3 text-[#f7df9e] text-xs z-[5] pointer-events-none drop-shadow">✦</span>
+
+          <!-- Текст банера зліва -->
+          <div class="relative z-[5] p-6 sm:p-9 lg:p-11 max-w-[430px] flex flex-col items-start">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[linear-gradient(90deg,#483482,#6b52ad)] border border-[#e7d6ff]/70 text-white text-xs sm:text-[13px] font-bold shadow-[0_3px_10px_rgba(48,28,96,0.35)]">
+              <svg class="w-4 h-4 text-[#fff3c4]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1l2.2 7.3L21.5 6l-5.2 5.5L23 14l-7.5 1.2L18 22l-6-4.8L6 22l2.5-6.8L1 14l6.7-2.5L2.5 6l7.3 2.3z"/>
+              </svg>
+              <span>Character Event Larp</span>
+            </div>
+
+            <div class="relative mt-4 mb-3">
+              <h1 class="font-serif font-bold text-[#3f2563] text-[46px] sm:text-[58px] lg:text-[68px] leading-[0.92] tracking-[-1.5px] drop-shadow-[0_2px_0_rgba(255,255,255,0.9)]">
+                Starlight<br>
+                <span class="relative inline-block pl-3 sm:pl-5 text-[#492b70]">
+                  <span aria-hidden="true" class="text-[#e8ba48] text-2xl sm:text-3xl align-middle mr-1 drop-shadow-[0_0_6px_#fff]">✦</span>Dream
+                </span>
+              </h1>
+              <span aria-hidden="true" class="absolute -right-7 top-4 text-[#ebbd4b] text-2xl sm:text-3xl drop-shadow-[0_0_8px_#fff]">✦</span>
+            </div>
+
+            <p class="flex items-start gap-2 text-[#3a225c] font-bold text-sm sm:text-[15px] leading-snug my-1.5 drop-shadow-[0_1px_0_rgba(255,255,255,0.75)]">
+              <span class="text-[#e5a922] text-base leading-none mt-0.5">★</span>
+              <span>Increased chance to obtain<br><strong class="font-extrabold text-[#2e184d]">Fallenstar</strong>!</span>
+            </p>
+
+            <div class="inline-flex items-center gap-2 mt-2 px-3.5 py-1 rounded-full bg-[#3f2d73]/85 backdrop-blur-sm border border-white/30 text-white text-xs sm:text-[13px] font-bold shadow-sm">
+              <span class="text-[#ffe299]">◷</span>
+              <span data-countdown="character">Forever</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 mt-5 sm:mt-6">
+              <button id="detailsButton" class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-[#3c2463] font-bold text-xs sm:text-[13px] border border-white shadow-[0_3px_10px_rgba(65,40,115,0.22)] inline-flex items-center gap-1.5 cursor-pointer transition hover:-translate-y-0.5">
+                <span class="text-sm">⌕</span> View Details
+              </button>
+              <button id="trialButton" class="px-4 py-2 rounded-full bg-white/90 hover:bg-white text-[#3c2463] font-bold text-xs sm:text-[13px] border border-white shadow-[0_3px_10px_rgba(65,40,115,0.22)] inline-flex items-center gap-1.5 cursor-pointer transition hover:-translate-y-0.5">
+                <span class="text-[11px]">▶</span> Character Trial
+              </button>
+            </div>
+          </div>
+
+          <!-- Картка персонажа справа -->
+          <div class="absolute z-[5] right-4 sm:right-6 top-5 sm:top-7 flex flex-col items-end gap-2.5">
+            <div class="px-4 py-2 rounded-2xl bg-[#342669]/65 backdrop-blur-md border border-[#eedaff]/60 shadow-[0_6px_20px_rgba(25,15,62,0.35)]">
+              <div class="text-[#ffd86b] text-xs sm:text-sm tracking-[2px] leading-none mb-1 drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">★★★★★</div>
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-white/20 border border-white/65 grid place-items-center">
+                  <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1l2.2 7.3L21.5 6l-5.2 5.5L23 14l-7.5 1.2L18 22l-6-4.8L6 22l2.5-6.8L1 14l6.7-2.5L2.5 6l7.3 2.3z"/>
+                  </svg>
+                </span>
+                <span class="font-serif font-bold text-white text-base sm:text-[19px] tracking-tight drop-shadow-[0_1px_6px_rgba(25,15,65,0.75)]">Fallenstar</span>
+              </div>
+            </div>
+
+            <article class="w-[136px] sm:w-[164px] p-1.5 rounded-2xl bg-[#2c1f5e]/80 backdrop-blur-md border border-[#f5dfa4]/85 shadow-[0_8px_24px_rgba(22,12,56,0.5)]">
+              <div class="relative overflow-hidden rounded-xl border border-white/40 aspect-[4/3] bg-[#3b2a73]">
+                <img id="featuredCharacterImg" src="./fallenstar.jpg" alt="Fallenstar character card portrait" class="w-full h-full object-cover block">
+                <span class="absolute bottom-1 left-1.5 px-1.5 py-0.5 rounded-md bg-[#23174d]/80 text-[#ffe399] text-[9px] font-extrabold tracking-wide">
+                  5★ Alicorn
+                </span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Кнопки Larp -->
+          <div class="absolute z-[6] right-4 sm:right-6 bottom-4 sm:bottom-6 max-sm:left-4 flex items-center gap-2.5 sm:gap-3">
+            <button data-pull="1" class="max-sm:flex-1 px-4 sm:px-5 py-2.5 rounded-full bg-[linear-gradient(180deg,#ffffff,#efe3ff)] hover:brightness-105 border-2 border-[#f4dfaa] text-[#3a235e] font-extrabold text-xs sm:text-[14px] shadow-[0_5px_15px_rgba(36,20,82,0.38)] inline-flex items-center justify-center gap-2 cursor-pointer transition hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap">
+              <svg class="w-4 h-4 text-[#8c7ae6] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L4 9l8 13 8-13-8-7z"/>
+              </svg>
+              <span>×1</span>
+              <span class="h-4 w-[1px] bg-[#cbb6e6] mx-0.5"></span>
+              <span>Larp ×1</span>
+            </button>
+
+            <button data-pull="10" class="max-sm:flex-1 px-4 sm:px-5 py-2.5 rounded-full bg-[linear-gradient(180deg,#fff9e6,#f8dc9c)] hover:brightness-105 border-2 border-[#f0c669] text-[#3a235e] font-extrabold text-xs sm:text-[14px] shadow-[0_5px_18px_rgba(128,82,22,0.42)] inline-flex items-center justify-center gap-2 cursor-pointer transition hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap">
+              <svg class="w-4 h-4 text-[#8c7ae6] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L4 9l8 13 8-13-8-7z"/>
+              </svg>
+              <span>×10</span>
+              <span class="h-4 w-[1px] bg-[#d6b772] mx-0.5"></span>
+              <span>Larp ×10</span>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Нижня панель Pity -->
+    <footer class="rounded-full max-sm:rounded-2xl px-4 py-2 bg-[#372a73]/75 backdrop-blur-md border border-white/35 shadow-[0_6px_22px_rgba(20,14,56,0.35)] flex flex-wrap items-center gap-3 sm:gap-4">
+      <div class="flex items-center gap-2 text-xs sm:text-[13px] font-bold text-white whitespace-nowrap">
+        <span class="text-[#ffe082] text-base">★</span>
+        <span>Pity: <b id="pityCount">0</b> / 90</span>
+      </div>
+
+      <div class="w-24 sm:w-44 h-2.5 rounded-full bg-[#1e1547]/70 border border-white/25 overflow-hidden p-[1px]">
+        <span id="pityFill" class="block h-full w-0 rounded-full bg-[linear-gradient(90deg,#b794f6,#ffe599)] transition-[width] duration-300"></span>
+      </div>
+
+      <div class="px-3.5 py-1 rounded-full bg-[#2b205e]/85 border border-[#f5d58d]/60 text-xs sm:text-[13px] font-semibold text-white whitespace-nowrap inline-flex items-center gap-1.5">
+        <span class="text-[#ffd86b]">★</span>
+        <span id="guaranteeText">Guaranteed 5★ in 90 pulls!</span>
+      </div>
+
+      <button id="historyButton" class="ml-auto px-4 py-1.5 rounded-full bg-white/92 hover:bg-white text-[#3a235e] font-extrabold text-xs sm:text-[13px] border border-white shadow-sm inline-flex items-center gap-1.5 cursor-pointer transition hover:-translate-y-0.5 whitespace-nowrap">
+        <span>◴</span> History
+      </button>
+    </footer>
+  </div>
+
+  <!-- Модальне вікно результатів -->
+  <dialog id="resultDialog" class="w-[min(640px,calc(100%-28px))] border-2 border-[#f4dc9e] rounded-[26px] p-6 sm:p-7 bg-[linear-gradient(155deg,#fff9ff,#e8dafc)] text-[#39245e] shadow-[0_24px_80px_rgba(16,11,54,0.75)] backdrop:bg-[#160f3d]/75 backdrop:backdrop-blur-md">
+    <button class="absolute right-4 top-3 border-0 bg-transparent text-[#553b79] hover:text-[#2c194a] text-3xl leading-none cursor-pointer" data-close aria-label="Close">×</button>
+    <div class="text-[11px] tracking-[2px] font-extrabold text-[#8a5cb8]">CHARACTER EVENT WARP</div>
+    <h2 class="font-bold text-2xl sm:text-[30px] font-serif my-1.5 text-[#371f5c]" id="resultTitle">A new pony appears!</h2>
+    <p class="text-sm text-[#573c82]" id="resultMessage"></p>
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 my-5" id="resultGrid"></div>
+    <button class="block mt-4 mx-auto border border-[#f4dc9e] rounded-full py-2.5 px-8 bg-[linear-gradient(90deg,#6e48b3,#9b68cc)] text-white font-extrabold text-sm shadow-md cursor-pointer hover:brightness-105" data-close>Wonderful!</button>
+  </dialog>
+
+  <!-- Інформаційне модальне вікно -->
+  <dialog id="infoDialog" class="w-[min(540px,calc(100%-28px))] border-2 border-[#f4dc9e] rounded-[26px] p-6 sm:p-7 bg-[linear-gradient(155deg,#fff9ff,#e8dafc)] text-[#39245e] shadow-[0_24px_80px_rgba(16,11,54,0.75)] backdrop:bg-[#160f3d]/75 backdrop:backdrop-blur-md">
+    <button class="absolute right-4 top-3 border-0 bg-transparent text-[#553b79] hover:text-[#2c194a] text-3xl leading-none cursor-pointer" data-close aria-label="Close">×</button>
+    <div class="text-[11px] tracking-[2px] font-extrabold text-[#8a5cb8]" id="infoKicker">EVENT INFORMATION</div>
+    <h2 class="font-bold text-2xl sm:text-[28px] font-serif my-1.5 text-[#371f5c]" id="infoTitle">Event details</h2>
+    <div id="infoContent" class="text-sm leading-relaxed bg-white/75 border border-[#dfc9f7] p-4 rounded-2xl whitespace-pre-line"></div>
+    <button class="block mt-5 mx-auto border border-[#f4dc9e] rounded-full py-2.5 px-8 bg-[linear-gradient(90deg,#6e48b3,#9b68cc)] text-white font-extrabold text-sm shadow-md cursor-pointer hover:brightness-105" data-close>Got it</button>
+  </dialog>
+
+  <script src="./script.js"></script>
+</body>
+</html>
